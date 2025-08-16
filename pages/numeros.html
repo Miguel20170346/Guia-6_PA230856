@@ -28,7 +28,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../pages/tablasMultiplicar.html" class="nav-link text-white active">
+                    <a href="../pages/tablasMultiplicar.html" class="nav-link text-white ">
                         <i class="bi bi-person-workspace" role="img" aria-label="TablasMultiplicar"></i>
                         Tablas de multiplicar
                     </a>
@@ -46,16 +46,16 @@
                     </a>
                 </li>
                 <!------opcion de numeros---- -->
-                <li class="nav-item">
-                    <a href="../pages/registroAcademico.html" class="nav-link text-white">
+                <li>
+                    <a href="../pages/numeros.html" class="nav-link text-white active">
                         <i class="bi bi-android2" role="img" aria-label="Numeros"></i>
                         Numeros
                     </a>
                 </li>
 
                 <!------opcion de vendedor---- -->
-                <li class="nav-item">
-                    <a href="../pages/registroAcademico.html" class="nav-link text-white">
+                <li>
+                    <a href="" class="nav-link text-white">
                         <i class="bi bi-basket" role="img" aria-label="vendedor"></i>
                         vendedor
                     </a>
@@ -64,7 +64,20 @@
             </ul>
         </div>
         <!---Estructurar un formulario donde el usuario digite un numero -->
+        <div class="container">
+            <h1 class="mt-4">Datos numericos </h1>
+            <form onsubmit="return false ">
+                <div class="mb-3">
+                    <label for="numberInput" class="form-label">Ingrese un número:</label>
+                    <div class="col-sm-2">
+                        <input type="number" class="form-control" id="numberInput" maxlength="10" value="1" />
+                    </div>
 
+                </div>
+                <button type="submit" class="btn btn-primary">Generar tabla</button>
+            </form>
+            <div id="result" class="mt-4"></div>
+        </div>
 
 
     </main>
