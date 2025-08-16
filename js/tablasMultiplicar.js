@@ -1,0 +1,44 @@
+document.addEventListener("DOMContentLoaded", function () {
+  const containerResultado = document.querySelector("#idContainerResultado");
+  const BtnCalcular = document.querySelector("#idBtnCalcular");
+
+  // agregar el evento click al boton
+  BtnCalcular.addEventListener("click", calcularTabla);
+  function calcularTabla() {
+    // Capturando el valor del campo
+    const inputTabla = document.querySelector("#inputTabla").value;
+    // Inicializamos nuestro contador
+    let contador = 1;
+
+    // Verificamos que el dato colocado sea un número entero positivo
+    if (inputTabla > 0) {
+      let tabla = `<h2>Tabla de multiplicar del ${inputTabla}</h2>`;
+
+      // Utilizaremos do while para generar la tabla de multiplicar
+      // que el usuario ha indicado
+      do {
+        let resultado = contador * inputTabla;
+        tabla += `<div class="row text-center">`;
+        tabla += `<div class="col-md-1 colum"><h3>${contador}</h3></div>`;
+        tabla += `<div class="col-md-1 colum-green"><h3>x</h3></div>`;
+        tabla += `<div class="col-md-1 colum"><h3>${inputTabla}</h3></div>`;
+        tabla += `<div class="col-md-1 colum-green"><h3>=</h3></div>`;
+        tabla += `<div class="col-md-1 colum"><h3>${resultado}</h3></div>`;
+        tabla += `</div>`;
+
+        // Incrementamos el valor del contador
+        // para que podamos salir del do while
+        contador++;
+      } while (contador <= 12);
+
+      // Restablecemos el valor del input y le damos foco
+      document.querySelector("#inputTabla").value = 1;
+      document.querySelector("#inputTabla").focus();
+
+      // Mostramos el resultado en el contenedor
+      containerResultado.innerHTML = tabla;
+    } else {
+      alert("No se ha ingresado un número válido");
+    }
+  }
+});
